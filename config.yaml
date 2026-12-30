@@ -52,6 +52,10 @@ searches:
     pages: 2
     # WG-Gesucht zeigt Bots öfter ein Captcha. Wenn nur Warnungen kommen: active: false
 
+  - url: "https://www.wg-gesucht.de/wg-zimmer-in-Wien.163.0.1.0.html"
+    pages: 2
+    # WG-Zimmer in Wien, für das Profil "Zimmer in 2er-WG"
+
   # Weitere Seite ohne eingebauten Leser? So geht's (Muster muss eine Gruppe (?P<id>...) enthalten):
   # - url: "https://www.beispiel.at/mietwohnungen/wien"
   #   name: "Beispielportal"
@@ -65,8 +69,8 @@ searches:
 # postcodes, include_keywords, exclude_keywords, sources (nur bestimmte Portale),
 # allow_missing_price (Inserate ohne Preisangabe trotzdem melden).
 
-# Bezirke: innere Bezirke 1-9, dazu Favoriten, Ottakring, Hernals
-# und die bisherigen über der Donau. Wird in beiden Profilen verwendet.
+# Bezirke: innere Bezirke 1-9, dazu Rudolfsheim-Fünfhaus, Ottakring, Hernals,
+# Brigittenau und die bisherigen über der Donau. Wird in allen Profilen verwendet.
 wu_nahe_bezirke: &bezirke
   - "1010"   # Innere Stadt
   - "1020"   # Leopoldstadt (WU)
@@ -77,7 +81,7 @@ wu_nahe_bezirke: &bezirke
   - "1070"   # Neubau
   - "1080"   # Josefstadt
   - "1090"   # Alsergrund
-  - "1100"   # Favoriten
+  - "1150"   # Rudolfsheim-Fünfhaus
   - "1160"   # Ottakring
   - "1170"   # Hernals
   - "1200"   # Brigittenau
@@ -87,7 +91,7 @@ wu_nahe_bezirke: &bezirke
 profiles:
 
   - name: "WG-Wohnung (3 SZ + WZ)"
-    active: true
+    active: false          # pausiert (Dezember 2026), zum Wiedereinschalten auf true setzen
     max_price: 1900        # Gesamtmiete in €  <-- ANPASSEN
     min_rooms: 4           # Portale zählen alle Zimmer: 3 Schlafzimmer + Wohnzimmer = 4
     min_area: 75           # m²  <-- ANPASSEN
@@ -105,10 +109,10 @@ profiles:
       - "wg ungeeignet"
       - "keine wohngemeinschaft"
 
-  - name: "Garçonniere"
+  - name: "Garçonniere"    # Garçonniere oder kleine Wohnung (Name bleibt, sonst kommen alte Treffer neu)
     active: true
-    max_price: 750         # Gesamtmiete in €  <-- ANPASSEN
-    max_rooms: 1.5
+    max_price: 750         # Gesamtmiete inkl. aller Kosten in €  <-- ANPASSEN
+    max_rooms: 2
     min_area: 22
     postcodes: *bezirke
     exclude_keywords:
@@ -117,3 +121,20 @@ profiles:
       - "tausche"
       - "kurzzeitmiete"
       - "ferienwohnung"
+      - "er wg"            # WG-Zimmer (2er WG, 3er WG ...) gehören ins Profil darunter
+      - "er-wg"
+
+  - name: "Zimmer in 2er-WG"
+    active: true
+    max_price: 750         # Zimmermiete inkl. aller Kosten in €  <-- ANPASSEN
+    sources: ["WG-Gesucht"]
+    include_keywords:
+      - "2er wg"
+      - "2er-wg"
+    postcodes: *bezirke
+    exclude_keywords:
+      - "zwischenmiete"
+      - "kurzzeitmiete"
+      - "nur frauen"
+      - "nur für frauen"
+      - "frauen-wg"

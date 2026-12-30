@@ -2,7 +2,7 @@
 
 Das Programm fragt regelmäßig willhaben, ImmoScout24, immodirekt, derStandard Immobilien, immowelt und WG-Gesucht nach neuen Mietwohnungen in Wien ab. Passt ein Inserat zu deinen Vorgaben, kommt eine Nachricht aufs Handy. Jedes Inserat wird nur einmal gemeldet, und steht dieselbe Wohnung auf mehreren Portalen (gleiche PLZ, Miete und Fläche), kommt sie auch nur einmal. Beim allerersten Lauf kommt nur eine Startmeldung, damit du nicht mit hunderten alten Inseraten zugeschüttet wirst.
 
-Voreingestellt sind zwei Suchprofile: eine WG-Wohnung (mind. 4 Zimmer, also 3 Schlafzimmer plus Wohnzimmer) und eine Garçonniere, beide in den Bezirken rund um die WU. Preis, Fläche und Bezirke änderst du in `config.yaml`.
+Voreingestellt sind drei Suchprofile in den Bezirken rund um die WU: eine Garçonniere oder kleine Wohnung, ein Zimmer in einer 2er-WG (über WG-Gesucht) und eine WG-Wohnung (mind. 4 Zimmer, also 3 Schlafzimmer plus Wohnzimmer), die derzeit pausiert ist. Preis, Fläche und Bezirke änderst du in `config.yaml`.
 
 ## 1. Benachrichtigung einrichten (eine Variante reicht)
 
